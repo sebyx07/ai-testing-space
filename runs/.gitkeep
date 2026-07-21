@@ -1,0 +1,2 @@
+# Benchmark run outputs live here: runs/<vendor>/<model>/<YYYYMMDD>/
+# e.g. runs/kimi/k3/20260721/ — see docs/idea/02-run-protocol.md

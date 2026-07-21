@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# bin/setup — clean checkout → working environment.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bun install
+
+[ -f .env ] || cp .env.example .env
+
+# Database creation + migrations land here once db/ is implemented, e.g.:
+# bun run db/migrate
+
+echo "Setup complete. Run bin/dev to start the app."
