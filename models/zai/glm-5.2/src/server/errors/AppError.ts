@@ -86,13 +86,13 @@ export class UnauthorizedError extends AppError {
 
 /**
  * A request payload failed validation (e.g. a Zod parse failure). Maps to HTTP
- * `422 Unprocessable Entity`.
+ * `400 Bad Request`.
  */
 export class ValidationError extends AppError {
   constructor(message: string, options?: SubclassErrorOptions) {
     super(message, {
       code: "validation_error",
-      status: 422,
+      status: 400,
       cause: options?.cause,
     });
     this.name = "ValidationError";

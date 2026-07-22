@@ -35,8 +35,8 @@ const envSchema = z.object({
 
 export type Env = z.infer<typeof envSchema>;
 
-function parseEnv(): Env {
-  const parsed = envSchema.safeParse(process.env);
+export function parseEnv(envObj: NodeJS.ProcessEnv = process.env): Env {
+  const parsed = envSchema.safeParse(envObj);
 
   if (!parsed.success) {
     const issues = parsed.error.issues

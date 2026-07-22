@@ -50,6 +50,6 @@ export const errorHandler = (err: Error, c: Context): Response => {
   // `status` is a plain `number` from the domain error layer (which never
   // imports Hono). Narrow to Hono's branded status type at this single HTTP
   // boundary. AppErrors are only ever constructed with contentful statuses
-  // (401/403/404/409/422/500), so the cast is sound.
+  // (401/403/404/409/400/500), so the cast is sound.
   return c.json(body, status as ContentfulStatusCode);
 };
