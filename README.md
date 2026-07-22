@@ -10,7 +10,7 @@ Synthetic benchmarks measure slices (a function, a patch, a quiz). This repo mea
 ```
 docs/idea/01  → fixed spec (the challenge)
       ↓
-models/<vendor>/<model>/  copied →  runs/<vendor>/<model>/<date>/   (self-contained)
+bin/new-run <vendor>/<model>  →  runs/<vendor>/<model>/<date>/   (self-contained)
       ↓
 one agent + one model works entirely inside the run dir
       ↓

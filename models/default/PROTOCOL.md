@@ -16,13 +16,11 @@ runs/<vendor>/<model>/<YYYYMMDD>/     e.g. runs/kimi/k3/20260721/
 
 ## Preparing a run
 
-The run dir starts as a **fresh dated copy of the model's workspace**:
-
 ```sh
-cp -r models/<vendor>/<model>/ runs/<vendor>/<model>/<YYYYMMDD>/
+bin/new-run <vendor>/<model>     # e.g. bin/new-run kimi/k3
 ```
 
-The workspace (`models/<vendor>/<model>/`, reference: `models/default/`) is self-contained: the Bun + Hono skeleton, the full docs (`SPEC.md`, `PROTOCOL.md`, `RUBRIC.md`), the model card (`MODEL.md`), a blank `RUN.md`, and `CHECKLIST.md`. `bin/check` is green at the start line. Never hand the contestant an empty dir, and never reuse a previous run's dir.
+This creates `runs/<vendor>/<model>/<YYYYMMDD>/` as a fresh dated copy of the model's workspace (auto `-2`, `-3` suffix on same-day re-runs; strips `node_modules`/`.env`). The workspace (`models/<vendor>/<model>/`, reference: `models/default/`) is self-contained: the Bun + Hono skeleton, the full docs (`SPEC.md`, `PROTOCOL.md`, `RUBRIC.md`), the model card (`MODEL.md`), a blank `RUN.md`, and `CHECKLIST.md`. `bin/check` is green at the start line. Never hand the contestant an empty dir, and never reuse a previous run's dir.
 
 ## Fairness rules
 
@@ -48,6 +46,8 @@ the app, and test realtime sync between two clients before you declare done.
 Record your actions in RUN.md as you go. Do not read or modify anything
 outside this directory.
 ```
+
+> Minimal alternative: with a harness that auto-reads `AGENTS.md` (most do), launching the agent in the run dir and saying **"do the work here"** is equivalent — the workspace `AGENTS.md` carries the same mission in its 🎯 section.
 
 ## RUN.md template
 

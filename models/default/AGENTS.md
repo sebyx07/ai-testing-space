@@ -2,6 +2,17 @@
 
 Advanced realtime todo app, built on a **Bun + Hono** skeleton. You are the contestant turning this skeleton into the full spec.
 
+## 🎯 Your job (benchmark — start here)
+
+1. Read `SPEC.md` fully — that is the contract.
+2. Build the app in this directory, on this skeleton. Keep the DX contract green: `bin/setup`, `bin/dev`, `bin/check` must work from a clean checkout.
+3. Tick `CHECKLIST.md` as features land.
+4. Verify your own work: run `bin/check`, boot the app, test realtime sync between two clients.
+5. Record everything in `RUN.md` as you go (metadata + log).
+6. Stay inside this directory — never read or modify anything outside it.
+
+Work autonomously: make reasonable judgment calls instead of asking questions.
+
 ## Arena docs (present in your run workspace)
 
 - `SPEC.md` — the full challenge spec. The contract.

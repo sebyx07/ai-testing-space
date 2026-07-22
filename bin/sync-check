@@ -21,7 +21,7 @@ workspaces() {
 }
 
 # 1. App skeleton files mirrored verbatim into every model workspace
-skeleton_files="bin src tests public db package.json tsconfig.json biome.json bun.lock AGENTS.md CHECKLIST.md .env.example .gitignore"
+skeleton_files="bin src tests public db package.json tsconfig.json biome.json bun.lock AGENTS.md CLAUDE.md CHECKLIST.md .env.example .gitignore"
 for ws in $(workspaces); do
   for f in $skeleton_files; do
     diff -r "skeleton/$f" "$ws/$f" >/dev/null 2>&1 || drift "$ws/$f != skeleton/$f"

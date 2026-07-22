@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# bin/new-run — prepare a benchmark run dir from a model workspace.
+# Usage: bin/new-run <vendor>/<model>     e.g. bin/new-run kimi/k3
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+[ $# -eq 1 ] || { echo "usage: bin/new-run <vendor>/<model>   e.g. bin/new-run kimi/k3"; exit 1; }
+src="models/$1"
+[ -d "$src" ] || {
+  echo "no workspace at $src — onboard the model first:"
+  echo "  cp -r models/default $src && edit $src/MODEL.md"
+  exit 1
+}
+
+dest="runs/$1/$(date +%Y%m%d)"
+if [ -e "$dest" ]; then
+  i=2
+  while [ -e "$dest-$i" ]; do i=$((i + 1)); done
+  dest="$dest-$i"
+fi
+
+mkdir -p "$(dirname "$dest")"
+cp -r "$src" "$dest"
+rm -rf "$dest/node_modules" "$dest/.env" # start clean, no local cruft
+
+echo "Run dir ready: $dest"
+echo "Launch your agent inside it and say: do the work here."
+echo "(AGENTS.md carries the mission; SPEC.md the contract; RUN.md the log.)"
