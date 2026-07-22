@@ -9,18 +9,7 @@
  * tables, and inferred row types. Internal helpers stay private to this module.
  */
 
-export { createDb, db, resolveDbPath, type AppDatabase } from "./client";
-
-export {
-  listMembers,
-  lists,
-  sessions,
-  tags,
-  todoTags,
-  todos,
-  users,
-} from "./schema";
-
+export { type AppDatabase, createDb, db, resolveDbPath } from "./client";
 export type {
   List,
   ListMember,
@@ -36,4 +25,13 @@ export type {
   Todo,
   TodoTag,
   User,
+} from "./schema";
+export {
+  listMembers,
+  lists,
+  sessions,
+  tags,
+  todos,
+  todoTags,
+  users,
 } from "./schema";

@@ -1,5 +1,5 @@
-import { sql } from "drizzle-orm";
 import type { InferInsertModel, InferSelectModel } from "drizzle-orm";
+import { sql } from "drizzle-orm";
 import {
   foreignKey,
   index,
@@ -52,7 +52,7 @@ export const sessions = sqliteTable(
     expiresAt: integer("expires_at").notNull(),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
   },
-  (table) => [index("sessions_user_id_idx").on(table.userId)],
+  (table) => [index("sessions_user_id_idx").on(table.userId)]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -72,7 +72,7 @@ export const lists = sqliteTable(
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
     updatedAt: integer("updated_at").notNull().default(sql`(unixepoch())`),
   },
-  (table) => [index("lists_owner_id_idx").on(table.ownerId)],
+  (table) => [index("lists_owner_id_idx").on(table.ownerId)]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -90,13 +90,15 @@ export const listMembers = sqliteTable(
     userId: text("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
-    role: text("role", { enum: ["read", "write"] }).notNull().default("read"),
+    role: text("role", { enum: ["read", "write"] })
+      .notNull()
+      .default("read"),
     createdAt: integer("created_at").notNull().default(sql`(unixepoch())`),
   },
   (table) => [
     primaryKey({ columns: [table.listId, table.userId] }),
     index("list_members_user_id_idx").on(table.userId),
-  ],
+  ]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -137,7 +139,7 @@ export const todos = sqliteTable(
     }).onDelete("set null"),
     index("todos_list_id_idx").on(table.listId),
     index("todos_parent_id_idx").on(table.parentId),
-  ],
+  ]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -158,7 +160,7 @@ export const tags = sqliteTable(
   (table) => [
     unique("tags_user_name_unique").on(table.userId, table.name),
     index("tags_user_id_idx").on(table.userId),
-  ],
+  ]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -179,7 +181,7 @@ export const todoTags = sqliteTable(
   (table) => [
     primaryKey({ columns: [table.todoId, table.tagId] }),
     index("todo_tags_tag_id_idx").on(table.tagId),
-  ],
+  ]
 );
 
 // ─────────────────────────────────────────────────────────────────────────────

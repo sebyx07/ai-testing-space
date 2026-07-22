@@ -81,11 +81,11 @@ describe("specific error subclasses", () => {
   });
 
   test("subclasses set a distinct name", () => {
-    expect(new NotFoundError().name).toBe("NotFoundError");
-    expect(new ForbiddenError().name).toBe("ForbiddenError");
-    expect(new UnauthorizedError().name).toBe("UnauthorizedError");
-    expect(new ValidationError().name).toBe("ValidationError");
-    expect(new ConflictError().name).toBe("ConflictError");
+    expect(new NotFoundError("n").name).toBe("NotFoundError");
+    expect(new ForbiddenError("f").name).toBe("ForbiddenError");
+    expect(new UnauthorizedError("u").name).toBe("UnauthorizedError");
+    expect(new ValidationError("v").name).toBe("ValidationError");
+    expect(new ConflictError("c").name).toBe("ConflictError");
   });
 });
 

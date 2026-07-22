@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import { parseEnv } from "../src/server/config/env";
 import type { Env } from "../src/server/config/env";
+import { parseEnv } from "../src/server/config/env";
 
 /**
  * Unit tests for the env loader's `parseEnv` parser.
@@ -11,9 +11,9 @@ import type { Env } from "../src/server/config/env";
  */
 describe("parseEnv", () => {
   test("throws when JWT_SECRET is missing (fail-fast contract)", () => {
-    expect(() =>
-      parseEnv({ DATABASE_URL: "file:./local.db" } as NodeJS.ProcessEnv),
-    ).toThrow(/JWT_SECRET/);
+    expect(() => parseEnv({ DATABASE_URL: "file:./local.db" } as NodeJS.ProcessEnv)).toThrow(
+      /JWT_SECRET/
+    );
   });
 
   test("throws when JWT_SECRET is an empty string", () => {
@@ -21,14 +21,14 @@ describe("parseEnv", () => {
       parseEnv({
         DATABASE_URL: "file:./local.db",
         JWT_SECRET: "",
-      } as NodeJS.ProcessEnv),
+      } as NodeJS.ProcessEnv)
     ).toThrow(/JWT_SECRET/);
   });
 
   test("throws when DATABASE_URL is missing", () => {
-    expect(() =>
-      parseEnv({ JWT_SECRET: "supersecret" } as NodeJS.ProcessEnv),
-    ).toThrow(/DATABASE_URL/);
+    expect(() => parseEnv({ JWT_SECRET: "supersecret" } as NodeJS.ProcessEnv)).toThrow(
+      /DATABASE_URL/
+    );
   });
 
   test("throws when DATABASE_URL is an empty string", () => {
@@ -36,7 +36,7 @@ describe("parseEnv", () => {
       parseEnv({
         DATABASE_URL: "",
         JWT_SECRET: "supersecret",
-      } as NodeJS.ProcessEnv),
+      } as NodeJS.ProcessEnv)
     ).toThrow(/DATABASE_URL/);
   });
 
@@ -64,7 +64,7 @@ describe("parseEnv", () => {
         PORT: "not-a-port",
         DATABASE_URL: "file:./local.db",
         JWT_SECRET: "supersecret",
-      } as NodeJS.ProcessEnv),
+      } as NodeJS.ProcessEnv)
     ).toThrow(/PORT/);
   });
 
@@ -74,7 +74,7 @@ describe("parseEnv", () => {
         PORT: "70000",
         DATABASE_URL: "file:./local.db",
         JWT_SECRET: "supersecret",
-      } as NodeJS.ProcessEnv),
+      } as NodeJS.ProcessEnv)
     ).toThrow(/PORT/);
   });
 

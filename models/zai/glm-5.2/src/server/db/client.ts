@@ -1,6 +1,6 @@
 import { Database } from "bun:sqlite";
-import { drizzle } from "drizzle-orm/bun-sqlite";
 import type { BunSQLiteDatabase } from "drizzle-orm/bun-sqlite";
+import { drizzle } from "drizzle-orm/bun-sqlite";
 import * as schema from "./schema";
 
 /**
@@ -47,9 +47,7 @@ export function resolveDbPath(url: string | undefined): string {
  * `create: true` ensures the SQLite file and parent structure are created on
  * first access — `bun:sqlite` does this by default, but we make it explicit.
  */
-export function createDb(
-  url: string | undefined = process.env.DATABASE_URL,
-): AppDatabase {
+export function createDb(url: string | undefined = process.env.DATABASE_URL): AppDatabase {
   const path = resolveDbPath(url);
   const sqlite = new Database(path, { create: true });
   // WAL mode for better concurrent-read performance in local dev.

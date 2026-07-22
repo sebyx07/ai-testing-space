@@ -1,0 +1,5 @@
+[test]
+# Preloads a minimal valid env (DATABASE_URL, JWT_SECRET) so importing the
+# fail-fast config singleton during `bun test` doesn't crash the run on a fresh
+# checkout before `bin/setup` has created `.env`. See tests/setup.ts.
+preload = ["./tests/setup.ts"]

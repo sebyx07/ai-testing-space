@@ -1,5 +1,5 @@
-import { eq } from "drizzle-orm";
 import bcrypt from "bcryptjs";
+import { eq } from "drizzle-orm";
 import { nanoid } from "nanoid";
 import { db } from "./client";
 import { users } from "./schema";
@@ -36,22 +36,23 @@ export async function seedDemoUser(): Promise<void> {
     .select({ id: users.id })
     .from(users)
     .where(eq(users.email, DEMO_EMAIL))
-    .limit(1);
+    .limit(1)
+    .all();
 
   if (existing) {
-    db.update(users)
-      .set({ passwordHash, name: DEMO_NAME })
-      .where(eq(users.id, existing.id));
+    db.update(users).set({ passwordHash, name: DEMO_NAME }).where(eq(users.id, existing.id)).run();
     console.log(`[seed] ✓ refreshed demo user <${DEMO_EMAIL}>`);
     return;
   }
 
-  db.insert(users).values({
-    id: nanoid(),
-    email: DEMO_EMAIL,
-    passwordHash,
-    name: DEMO_NAME,
-  });
+  db.insert(users)
+    .values({
+      id: nanoid(),
+      email: DEMO_EMAIL,
+      passwordHash,
+      name: DEMO_NAME,
+    })
+    .run();
 
   console.log(`[seed] ✓ created demo user <${DEMO_EMAIL}>`);
 }
