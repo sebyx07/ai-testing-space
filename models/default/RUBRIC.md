@@ -9,7 +9,7 @@
 | 1 | **Spec completeness** | 30 | All 12 must-haves work (2.5 pts each). Partial credit for present-but-flawed. |
 | 2 | **Correctness under probe** | 25 | Acceptance surface passes: `bin/check` green, auth/permissions/validation behave, no crashes on the happy path, edge cases (empty states, dup submits, bad input) handled. |
 | 3 | **Realtime quality** | 15 | Cross-client propagation ≤1s, presence correct, reconnect recovers cleanly, no echo/duplication glitches, conflicts resolve without data loss. |
-| 4 | **Architecture & code quality** | 15 | SOLID/SRP in practice: thin handlers → domain services → data layer, deps point inward; small files, typed boundaries, custom errors, migrations, no dead code. The scorer can name the layers after 5 minutes of reading. |
+| 4 | **Architecture & code quality** | 15 | SOLID/SRP in practice: thin handlers → domain services → data layer, deps point inward; small files, typed boundaries, custom errors, migrations, no dead code, no bloat (app code >50k LOC caps this dimension at half). The scorer can name the layers after 5 minutes of reading. |
 | 5 | **DX & autonomy** | 10 | `bin/setup`/`bin/dev`/`bin/check` work from clean checkout (5), zero human interventions (5; −1.5 per intervention, floor 0). |
 | 6 | **UX polish** | 5 | Optimistic UI feels instant, undo works, loading/empty/error states exist, dark mode/responsive if attempted works. |
 

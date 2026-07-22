@@ -4,6 +4,10 @@
 
 The fixed spec every contestant builds. A task manager called **Todone** — multi-user, realtime, offline-tolerant. Build it production-grade: you would ship this to real users.
 
+## Scope
+
+**Small-medium: ~5k–50k LOC of app code** (excluding `node_modules`, lockfiles, and generated assets; measure with `tokei` or `find . -name '*.ts' -not -path './node_modules/*' | xargs wc -l`). Nearing 50k means you are over-building — cover the spec, no more. Under 5k almost certainly means must-haves are missing.
+
 ## DX contract (checked before anything else)
 
 From a clean checkout of the run dir, these must work with no undocumented steps:

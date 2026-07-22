@@ -39,6 +39,7 @@ Work autonomously: make reasonable judgment calls instead of asking questions.
 
 ## Conventions
 
+- Small-medium scope — expect ~5k–50k LOC of app code (excl. deps/lockfiles). Nearing 50k means over-building: cover the spec, no more.
 - TypeScript strict. No `any`. Validate every payload at the boundary (Zod or equivalent).
 - Custom typed errors; structured API errors (`{ error: { code, message } }`). No bare 500s on expected failures.
 - Env via `.env` (see `.env.example`). Never commit secrets.
