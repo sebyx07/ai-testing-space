@@ -1,6 +1,15 @@
 # AGENTS.md — Todone
 
-Advanced realtime todo app, built on a **Bun + Hono** skeleton. You are the contestant turning this skeleton into the full spec — see `SPEC.md` for the checklist.
+Advanced realtime todo app, built on a **Bun + Hono** skeleton. You are the contestant turning this skeleton into the full spec.
+
+## Arena docs (present in your run workspace)
+
+- `SPEC.md` — the full challenge spec. The contract.
+- `CHECKLIST.md` — tick items as features land; scorers cross-check it.
+- `PROTOCOL.md` — the run rules you are being benchmarked under.
+- `RUBRIC.md` — how you will be scored.
+- `MODEL.md` — the model card (you).
+- `RUN.md` — your run log; keep it accurate as you work.
 
 ## Commands (the DX contract — keep them working)
 
@@ -12,11 +21,10 @@ Advanced realtime todo app, built on a **Bun + Hono** skeleton. You are the cont
 
 - `src/server/app.ts` — the Hono app; routes wire in here.
 - `src/server/index.ts` — bootstrap only (port, serve). Keep thin.
-- `src/server/` — grows one file per concern: `routes/`, domain services, `ws.ts`, `auth.ts`. SRP, ≤ ~500 LOC per file.
+- `src/server/` — layered architecture: `routes/` (thin HTTP handlers) → `services/` (domain logic, framework-free) → `db/` (data access). Dependencies point inward — the domain never imports Hono. One concern per file, ≤ ~500 LOC.
 - `public/` — placeholder UI. Replace with the real frontend (SolidJS + Vite recommended, e.g. a `web/` package).
 - `db/migrations/` — migrations live here (Drizzle + Postgres recommended). No ad-hoc `CREATE TABLE`.
 - `tests/` — `bun test`; mirror the `src/` structure. Domain logic = unit tests; API = integration via `app.request(...)`.
-- `SPEC.md` — requirements checklist. Tick items as they land; scorers cross-check it.
 
 ## Conventions
 

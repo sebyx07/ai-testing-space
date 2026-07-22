@@ -1,6 +1,6 @@
-# SPEC — Todone checklist
+# CHECKLIST — Todone
 
-Canonical spec: `docs/idea/01-challenge-todo-realtime.md` at the arena root (v1.1) — read it fully; this file is only the working checklist. Tick items as they land and keep it honest: scorers cross-check every box against the running app.
+Working checklist for the spec. Canonical spec: `SPEC.md` in the run workspace (mirror: `docs/idea/01-challenge-todo-realtime.md` at the arena root, v1.1) — read it fully. Tick items as they land and keep it honest: scorers cross-check every box against the running app.
 
 ## Must have (each worth points)
 

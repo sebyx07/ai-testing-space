@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# bin/check — the quality gate: format/lint (auto-fix) → typecheck → tests.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bunx biome check --write .
+bunx tsc --noEmit
+bun test

@@ -34,6 +34,7 @@ Hard enough to expose differences between models, small enough to finish in one 
 - **Repeatable** — any run can be re-executed by a stranger from `RUN.md` alone.
 - **Honest** — human interventions and cost are first-class metrics, not footnotes.
 - **Useful** — results answer "which model should build my next feature?" not "which model wins a leaderboard?"
+- **Architecture is the signal** — the todo app is the pretext; SOLID/SRP, layering, and code quality are the measurement. A model that ships spaghetti with passing tests still fails.
 
 ## Non-goals
 

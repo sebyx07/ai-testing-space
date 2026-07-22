@@ -12,7 +12,7 @@ bin/check   # lint + typecheck + tests (the quality gate)
 
 ## Docs
 
-- `SPEC.md` — what must be built (checklist; canonical spec lives at the arena root in `docs/idea/01-challenge-todo-realtime.md`).
+- `CHECKLIST.md` — what must be built (tick as you go; canonical spec = `SPEC.md` in the run workspace, mirror `docs/idea/01-challenge-todo-realtime.md`).
 - `AGENTS.md` — project brain for AI agents: layout, commands, conventions.
 - `RUN.md` — run log and metadata (created during the benchmark run).
 

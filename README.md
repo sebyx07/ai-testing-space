@@ -10,9 +10,11 @@ Synthetic benchmarks measure slices (a function, a patch, a quiz). This repo mea
 ```
 docs/idea/01  → fixed spec (the challenge)
       ↓
-one agent + one model, isolated run dir   e.g. runs/kimi/k3/20260721/
+models/<vendor>/<model>/  copied →  runs/<vendor>/<model>/<date>/   (self-contained)
       ↓
-bin/setup · bin/dev · bin/check (lint + types + tests) — no CI/CD, the gate is local
+one agent + one model works entirely inside the run dir
+      ↓
+bin/setup · bin/dev · bin/check (lint + types + tests) — local gate + one fast CI workflow (no CD)
       ↓
 identical acceptance + rubric scoring     → SCOREBOARD
 ```
@@ -26,14 +28,15 @@ identical acceptance + rubric scoring     → SCOREBOARD
 | [docs/idea/02-run-protocol.md](docs/idea/02-run-protocol.md) | How a run works: seed prompt, isolation, fairness, metadata |
 | [docs/idea/03-evaluation-rubric.md](docs/idea/03-evaluation-rubric.md) | Scoring: rubric, metrics, scoreboard format |
 | [AGENTS.md](AGENTS.md) | Rules for any agent working in this repo (maintainer or contestant) |
-| `skeleton/` | Bun + Hono app skeleton — every run starts from a fresh copy of it |
+| `skeleton/` | Bun + Hono app skeleton — the app half of every `models/` workspace |
+| `models/` | Self-contained per-model workspaces (skeleton + full md set) — `models/default/` is the reference, e.g. `models/kimi/k3/` |
 | `runs/<vendor>/<model>/<date>/` | One isolated directory per attempt, e.g. `runs/kimi/k3/20260721/` |
 
 ## ⚖️ What makes a run valid
 
-- **Same starting line** — every run dir begins as a fresh copy of `skeleton/`.
+- **Same starting line** — every run dir begins as a fresh copy of the model's workspace (`models/<vendor>/<model>/`).
 - **Same seed prompt**, verbatim — see [02-run-protocol.md](docs/idea/02-run-protocol.md).
-- **Isolation** — the contestant works only inside its own run dir and never reads other models' runs.
+- **Isolation** — the contestant works entirely inside its run dir and never reads anything outside it.
 - **Everything recorded** — model ID, harness, wall time, tokens, cost, human interventions, in the run's `RUN.md`.
 - **Same scoring** — the rubric in [03-evaluation-rubric.md](docs/idea/03-evaluation-rubric.md) applies identically to every run.
 

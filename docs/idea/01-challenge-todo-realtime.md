@@ -50,12 +50,12 @@ If any step needs tribal knowledge, the run scores zero on DX. A `README.md` in 
 - **Real database** — Postgres (or SQLite with a documented one-command path to Postgres). Migrations, not ad-hoc `CREATE TABLE`.
 - **Custom typed errors** — no bare 500s on expected failures; API errors are structured (`{ error: { code, message } }` or better).
 - **Fail fast** — crash loudly on bad config; never swallow exceptions into silent wrong behavior.
-- **SRP, small files** — one job per file; no 1000-line god-files.
+- **Layered, SOLID architecture** — thin route handlers → domain services → data layer; dependencies point inward (domain logic never imports HTTP/framework). One job per file, ≤ ~500 LOC; no god-files.
 - **No secrets in the repo** — `.env.example` documents required env vars.
 
 ## Stack
 
-Fixed foundation: every run starts from the arena's **Bun + Hono skeleton** (`skeleton/` at the repo root, copied into the run dir). Bun runtime, Hono, `bun:test`, Biome, strict TypeScript, and the `bin/` scripts are fixed — build on them, don't replace them. Everything else is your call: DB layer (Drizzle + Postgres recommended), frontend (SolidJS + Vite recommended), realtime transport (Bun WebSockets recommended). Document additions and any justified replacements in the run's `README.md`.
+Fixed foundation: every run starts from the model's workspace (`models/<vendor>/<model>/`) — the arena's **Bun + Hono skeleton** composed with the full arena docs, copied into the run dir. Bun runtime, Hono, `bun:test`, Biome, strict TypeScript, and the `bin/` scripts are fixed — build on them, don't replace them. Everything else is your call: DB layer (Drizzle + Postgres recommended), frontend (SolidJS + Vite recommended), realtime transport (Bun WebSockets recommended). Document additions and any justified replacements in the run's `README.md`.
 
 ## Acceptance surface
 

@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+# bin/sync-check — enforce the mirror rule: models/ workspaces must match
+# skeleton/ (app files) and docs/idea/ (doc bodies). Run before committing;
+# also runs in CI (.github/workflows/check.yml).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+fail=0
+drift() { echo "DRIFT: $1"; fail=1; }
+
+# All model workspaces: models/default + models/<vendor>/<model>/
+workspaces() {
+  echo models/default
+  for vendor in models/*/; do
+    vendor="${vendor%/}"
+    [ "$vendor" = "models/default" ] && continue
+    for ws in "$vendor"/*/; do
+      [ -d "$ws" ] && echo "${ws%/}"
+    done
+  done
+}
+
+# 1. App skeleton files mirrored verbatim into every model workspace
+skeleton_files="bin src tests public db package.json tsconfig.json biome.json bun.lock AGENTS.md CHECKLIST.md .env.example .gitignore"
+for ws in $(workspaces); do
+  for f in $skeleton_files; do
+    diff -r "skeleton/$f" "$ws/$f" >/dev/null 2>&1 || drift "$ws/$f != skeleton/$f"
+  done
+done
+
+# 2. Doc mirrors: body (line 4+) identical after link rewrites.
+#    Headers (first 3 lines: title, blank, mirror-note blockquote) may differ.
+cmp_mirror() { # <canonical> <mirror> <sed-expr, 'b' = no-op>
+  if ! diff <(tail -n +4 "$1" | sed "$3") <(tail -n +4 "$2") >/dev/null 2>&1; then
+    drift "$2 out of sync with $1"
+  fi
+}
+cmp_mirror docs/idea/01-challenge-todo-realtime.md models/default/SPEC.md \
+  's|\[02 — run protocol\](02-run-protocol.md)|[PROTOCOL.md](PROTOCOL.md)|'
+cmp_mirror docs/idea/02-run-protocol.md models/default/PROTOCOL.md \
+  's|\[03-evaluation-rubric.md\](03-evaluation-rubric.md)|[RUBRIC.md](RUBRIC.md)|g'
+cmp_mirror docs/idea/03-evaluation-rubric.md models/default/RUBRIC.md 'b'
+
+# 3. Per-model workspaces match models/default except MODEL.md / README.md
+for ws in $(workspaces); do
+  [ "$ws" = "models/default" ] && continue
+  diff -r --exclude=node_modules --exclude=.env --exclude=MODEL.md --exclude=README.md \
+    models/default "$ws" >/dev/null 2>&1 \
+    || drift "$ws diverges from models/default (only MODEL.md and README.md may differ)"
+done
+
+if [ "$fail" -ne 0 ]; then
+  echo "sync-check FAILED — re-sync per maintainer rules in AGENTS.md"
+  exit 1
+fi
+echo "sync-check OK"

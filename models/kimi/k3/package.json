@@ -1,0 +1,18 @@
+{
+  "name": "todone",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "setup": "bin/setup",
+    "dev": "bin/dev",
+    "check": "bin/check"
+  },
+  "dependencies": {
+    "hono": "^4.6.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.0.0",
+    "bun-types": "^1.2.0",
+    "typescript": "^5.5.0"
+  }
+}
