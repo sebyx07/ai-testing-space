@@ -2,3 +2,8 @@ node_modules/
 dist/
 .env
 *.log
+
+# Local SQLite database (recreated by bin/setup).
+db/*.db
+db/*.db-shm
+db/*.db-wal

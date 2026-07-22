@@ -7,7 +7,8 @@ bun install
 
 [ -f .env ] || cp .env.example .env
 
-# Database creation + migrations land here once db/ is implemented, e.g.:
-# bun run db/migrate
+# Database: run migrations, then seed demo data (idempotent).
+bun run src/server/db/migrate.ts
+bun run src/server/db/seed.ts
 
 echo "Setup complete. Run bin/dev to start the app."

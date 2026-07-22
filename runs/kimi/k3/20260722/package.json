@@ -7,7 +7,8 @@
     "dev": "bin/dev",
     "check": "bin/check",
     "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
+    "db:migrate": "bun run src/server/db/migrate.ts",
+    "db:seed": "bun run src/server/db/seed.ts"
   },
   "dependencies": {
     "drizzle-orm": "^0.45.2",

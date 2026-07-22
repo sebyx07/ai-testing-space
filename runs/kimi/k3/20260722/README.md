@@ -1,16 +1,72 @@
-# Model workspace — Kimi K3
+# ✅ Todone — Kimi K3 run
 
-Self-contained benchmark workspace for **Kimi K3**: the Bun + Hono skeleton plus the full arena docs, in one dir. Composed from `models/default/` on 2026-07-21; differs only in `MODEL.md` (and this title).
+Realtime collaborative todo app — Bun + Hono + Drizzle (SQLite by default, one-command Postgres switch). Run dir: `runs/kimi/k3/20260722`, per `SPEC.md`.
+
+## 🚀 Quick start
+
+| Command | What it does |
+|---|---|
+| `bin/setup` | Install deps, create `.env` from `.env.example`, run migrations, seed demo data — unattended from a clean checkout. |
+| `bin/dev` | Boot the server on http://localhost:3000 (`bun run --hot src/server/index.ts`). |
+| `bin/check` | Biome → `tsc --noEmit` → `bun test`; must stay green. |
+
+## ⚙️ Environment
+
+`bin/setup` copies `.env.example` → `.env`. Never commit real values.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `DATABASE_URL` | `file:./db/todone.db` | SQLite file URL (leading `file:` stripped by the client). |
+| `SESSION_SECRET` | `change-me-...-32-chars` | Session signing secret; replace in real deployments. |
+| `PORT` | `3000` | HTTP port for `bin/dev`. |
+
+Loader: `src/server/config.ts` — zod-validated, fail-fast on missing/invalid env.
+
+## 🗄️ Data layer
+
+| Piece | Path |
+|---|---|
+| Drizzle schema (7 tables) | `src/server/db/schema.ts` |
+| Runtime client (bun:sqlite + pragmas) | `src/server/db/index.ts` |
+| Migration runner | `src/server/db/migrate.ts` |
+| Idempotent demo seed | `src/server/db/seed.ts` |
+| SQL migrations | `db/migrations/` |
+| Drizzle Kit config | `drizzle.config.ts` |
+
+Tables: `users`, `sessions`, `lists`, `list_shares` (role `read`/`write`, pk `list_id`+`user_id`), `todos` (`notes_md`, `due_at`, `priority`, `completed_at`, self-ref `parent_id`, `position`, `version`, soft-delete `deleted_at`, `recurrence`), `tags` (unique `user_id`+`name`), `todo_tags`.
+
+## 📜 Scripts
+
+| Script | Command |
+|---|---|
+| `bun run db:generate` | `drizzle-kit generate` — emit SQL migration from schema diff. |
+| `bun run db:migrate` | `bun run src/server/db/migrate.ts` — apply pending migrations. |
+| `bun run db:seed` | `bun run src/server/db/seed.ts` — seed demo data (idempotent). |
+
+## 🐘 Postgres switch (one command)
+
+Schema + migrations stay identical; only the driver changes.
+
+1. `bun add drizzle-orm/pg` (or `postgres`) and point `DATABASE_URL` at Postgres (`postgres://user:pass@host:5432/todone`).
+2. Flip `dialect: "sqlite"` → `dialect: "postgresql"` in `drizzle.config.ts`, swap the client import in `src/server/db/index.ts` from `drizzle-orm/bun-sqlite` to the Postgres driver, then `bun run db:generate && bun run db:migrate`.
+
+## 📁 Layout
+
+| Path | What it is |
+|---|---|
+| `bin/` | `setup` / `dev` / `check` entrypoints. |
+| `src/server/` | Hono app (`index.ts` entry, `app.ts`), `config.ts`, `db/`. |
+| `tests/` | `bun test` suites. |
+| `public/` | Static assets. |
+| `db/` | SQLite database file + `migrations/`. |
+
+## 📚 Arena docs
 
 | File | What it is |
 |---|---|
-| `MODEL.md` | Model card — vendor, exact model ID, harness. |
-| `SPEC.md` | Full challenge spec (mirror of `docs/idea/01-challenge-todo-realtime.md`, v1.1). |
-| `PROTOCOL.md` | Run rules + verbatim seed prompt (mirror of `docs/idea/02-run-protocol.md`). |
-| `RUBRIC.md` | Scoring rubric (mirror of `docs/idea/03-evaluation-rubric.md`). |
-| `RUN.md` | Blank run-log template, filled in during the run. |
-| `CHECKLIST.md` | Working checklist for the spec; ticked during the run. |
-| `AGENTS.md` | The app's project brain (spec item 12) — kept accurate by the contestant. |
-| `bin/`, `src/`, `tests/`, `public/`, `db/` | The app skeleton (mirror of `skeleton/`). |
-
-Run it: `cp -r models/kimi/k3/ runs/kimi/k3/<YYYYMMDD>/` — the agent works entirely inside that copy.
+| `SPEC.md` | Full challenge spec (v1.1). |
+| `PROTOCOL.md` | Run rules. |
+| `RUBRIC.md` | Scoring rubric. |
+| `RUN.md` | Run log — every step, command, intervention. |
+| `CHECKLIST.md` | Working spec checklist. |
+| `AGENTS.md` | Project brain (spec item 12). |

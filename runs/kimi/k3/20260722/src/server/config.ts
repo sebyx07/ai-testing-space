@@ -2,10 +2,13 @@ import { z } from "zod";
 
 const envSchema = z.object({
   DATABASE_URL: z
-    .string({ required_error: "DATABASE_URL is required" })
-    .startsWith("file:", "DATABASE_URL must be a SQLite file URL starting with \"file:\" (e.g. file:./db/todone.db)"),
+    .string({ error: "DATABASE_URL is required" })
+    .startsWith(
+      "file:",
+      'DATABASE_URL must be a SQLite file URL starting with "file:" (e.g. file:./db/todone.db)'
+    ),
   SESSION_SECRET: z
-    .string({ required_error: "SESSION_SECRET is required" })
+    .string({ error: "SESSION_SECRET is required" })
     .min(32, "SESSION_SECRET must be at least 32 characters long"),
   PORT: z.coerce
     .number()
