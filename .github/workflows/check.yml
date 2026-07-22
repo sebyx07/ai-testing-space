@@ -5,8 +5,13 @@ on:
     branches: [main]
   pull_request:
 
+# Only the latest push burns CPU — stale runs are cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  check:
+  skeleton:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -14,9 +19,16 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: "1.3.14" # keep in step with the local Bun version
+          cache: true # cache bun's package cache keyed on bun.lock
 
       - name: Skeleton gate (lint + types + tests)
         run: cd skeleton && bun install --frozen-lockfile && bin/check
 
+  sync-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # Pure bash (diff/sed) — no Bun setup, starts immediately.
       - name: Mirror sync check
         run: bin/sync-check

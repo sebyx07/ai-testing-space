@@ -12,7 +12,7 @@ A **benchmark arena**, not a product. AI coding models are tested by having each
 - `models/<vendor>/<model>/` — self-contained per-model workspace: the skeleton + full md package (`SPEC.md`, `PROTOCOL.md`, `RUBRIC.md`, `RUN.md`, `MODEL.md`, `CHECKLIST.md`, app `AGENTS.md`). `models/default/` is the reference composition.
 - `runs/<vendor>/<model>/<YYYYMMDD>/` — one isolated dir per benchmark attempt, e.g. `runs/kimi/k3/20260721/`.
 - `bin/sync-check` — the mirror-sync gate: `models/` workspaces must match `skeleton/` + `docs/idea/`. Run before committing.
-- CI is one fast workflow (`.github/workflows/check.yml`): skeleton `bin/check` + `bin/sync-check`. No CD — nothing to deploy; the repo is docs + workspaces. No build at the repo root.
+- CI is one fast workflow (`.github/workflows/check.yml`), two parallel jobs: skeleton `bin/check` and `bin/sync-check` (no Bun setup). Bun package cache on, stale runs auto-cancelled. No CD — nothing to deploy; the repo is docs + workspaces. No build at the repo root.
 
 ## Role A — Contestant (you are the model under test)
 
