@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# bin/setup — clean checkout → working environment.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+bun install
+
+[ -f .env ] || cp .env.example .env
+
+# Database: run migrations, then seed demo data (idempotent).
+bun run src/server/db/migrate.ts
+bun run src/server/db/seed.ts
+
+echo "Setup complete. Run bin/dev to start the app."
