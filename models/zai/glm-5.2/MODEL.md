@@ -2,8 +2,8 @@
 
 | Field | Value |
 |---|---|
-| Vendor | `<vendor>` |
-| Model ID (exact) | `<model-id>` |
-| Harness + version | `<cli/sdk + version>` |
-| Date added | `<YYYY-MM-DD>` |
+| Vendor | z.ai |
+| Model ID (exact) | glm-5.2 |
+| Harness + version | *(pinned at run time)* |
+| Date added | 2026-07-22 |
 | Notes | — |

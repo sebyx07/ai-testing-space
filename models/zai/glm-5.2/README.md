@@ -1,6 +1,6 @@
-# Model workspace — default (reference)
+# Model workspace — z.ai GLM-5.2
 
-Self-contained benchmark workspace for one model: the **Bun + Hono skeleton** plus the full arena docs, in one dir. This `models/default/` is the **reference composition** — to onboard a model, `cp -r models/default/ models/<vendor>/<model>/` and fill in `MODEL.md` (plus this README's title). Nothing else changes between models.
+Self-contained benchmark workspace for **z.ai GLM-5.2**: the **Bun + Hono skeleton** plus the full arena docs, in one dir. This `models/default/` is the **reference composition** — to onboard a model, `cp -r models/default/ models/<vendor>/<model>/` and fill in `MODEL.md` (plus this README's title). Nothing else changes between models.
 
 A run = a dated copy of the model's workspace under `runs/`; the agent works entirely inside that copy. See `PROTOCOL.md`.
 
